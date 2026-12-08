@@ -3,20 +3,28 @@ using UnityEngine.Events;
 using System.Collections.Generic;
 public class SpriteAttributeSwapper : MonoBehaviour
 {
-    [SerializeField]
-    private UnityEvent Human;
+    [SerializeField] private UnityEvent<float> ChangeSpeed;
+    [SerializeField] private UnityEvent<float> ChangeJump;
+    [SerializeField] private Sprite spriteA;
+    [SerializeField] private Sprite spriteB;
 
-    [SerializeField]
-    private UnityEvent Wolf;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
-    public UnityEvent<string> Human()
+
+    public void ChangeToHuman()
     {
-        Human.Invoke(_speed);
+        ChangeSpeed.Invoke(5);
+        ChangeJump.Invoke(5);
+        Debug.Log("human");
+        spriteRenderer.sprite = spriteA;
     }
 
-    public UnityEvent<string> Wolf()
+    public void ChangeToWolf()
     {
-        Wolf.Invoke(_speed);
+        ChangeSpeed.Invoke(10);
+        ChangeJump.Invoke(10);
+        Debug.Log("wolf");
+        spriteRenderer.sprite = spriteB;
     }
     
 }
