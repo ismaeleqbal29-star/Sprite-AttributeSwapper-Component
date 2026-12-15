@@ -30,9 +30,11 @@ public void ChangeToHuman()
     }
 ```
 ## How to use?
-First attach the `SpriteAttributeSwapper` script to the player and in the Unity events, link the player movement script, making sure that the function `PlayerMovement.SetSpeed` is being called in the `Change Speed` event and the `PlayerMovement.SetJump` is being called in the `Change Jump` event. Then make sure in the same game object that the sprites have been added to the correct fields and the sprite renderer has been referenced. Then in the Timer game object, reference the `SpriteAttributeSwapper` script in the Unity events `OnNight()` and `OnDay()`, making sure the functions `SpriteAttributeSwapper.ChangeToWolf` is in the `OnNight()` event and the `SpriteAttributeSwapper.ChangeToHuman` is in the `OnDay()` event.
+First attach the `SpriteAttributeSwapper` script to the player and in the Unity events, link the player movement script, making sure that the function `PlayerMovement.SetSpeed` is being called in the `Change Speed` event and the `PlayerMovement.SetJump` is being called in the `Change Jump` event. Then make sure in the same game object that the sprites have been added to the correct fields and the sprite renderer has been referenced. ![AttributeSwapper_On_Player](AttributeSwapper_On_Player.png)
+
+Then in the Timer game object, reference the `SpriteAttributeSwapper` script in the Unity events `OnNight()` and `OnDay()`, making sure the functions `SpriteAttributeSwapper.ChangeToWolf` is in the `OnNight()` event and the `SpriteAttributeSwapper.ChangeToHuman` is in the `OnDay()` event. ![Swapper_On_Timer](Swapper_On_Timer.png)
 ## How to Expand?
 Maybe add more attributes that can be changed for example how the camera follows the player, could add more sprites which in turn adds more attributes.
 
-[Note]
+>[!Note]
 See InDepthDoc for more info on the code itself.
